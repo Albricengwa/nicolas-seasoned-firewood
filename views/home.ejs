@@ -1,0 +1,168 @@
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-badge">Seasoned &amp; Ready to Burn</span>
+      <h1>Premium Seasoned Firewood for Your Home.</h1>
+      <p class="hero-lede">Quality seasoned firewood for fireplaces, wood stoves and cozy outdoor fires. Browse our available firewood and contact us to arrange your order.</p>
+      <div class="hero-actions">
+        <a href="/firewood" class="btn btn-primary">Shop Firewood</a>
+        <a href="<%= SITE.messengerUrl %>" class="btn btn-messenger" target="_blank" rel="noopener">Order on Messenger</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <img src="/public/images/hero-firewood.jpg" alt="Beautifully stacked split seasoned firewood ready for winter" loading="eager" width="600" height="400">
+    </div>
+  </div>
+</section>
+
+<section class="available-now" id="available-now">
+  <div class="section-header">
+    <h2>Available Now</h2>
+    <p>Newly available seasoned firewood, freshly listed by our team.</p>
+  </div>
+  <div class="product-grid" id="available-grid">
+    <% if (newest && newest.length) { %>
+      <% for (const product of newest) { %>
+        <article class="product-card" data-id="<%= product.id %>">
+          <div class="product-media">
+            <% if (product.cover) { %>
+              <img src="<%= product.thumbUrl %>" alt="<%= product.name %>" loading="lazy" width="400" height="300">
+            <% } else { %>
+              <div class="media-placeholder">No photo</div>
+            <% } %>
+            <span class="status-badge status-<%= product.status %>"><%= statusInfo(product.status).short %></span>
+          </div>
+          <div class="product-info">
+            <p class="product-category"><%= product.category %></p>
+            <h3 class="product-name"><%= product.name %></h3>
+            <div class="product-meta">
+              <span class="product-price"><%= formatPrice(product.price_cents) %></span>
+              <span class="product-volume"><%= product.volume %></span>
+            </div>
+            <p class="product-description"><%= product.short_description %></p>
+            <div class="product-actions">
+              <a href="/firewood/<%= product.slug %>" class="btn btn-small btn-outline">View Details</a>
+              <a href="<%= SITE.messengerUrl %>" class="btn btn-small btn-messenger" target="_blank" rel="noopener">Order Now</a>
+            </div>
+          </div>
+        </article>
+      <% } %>
+    <% } else { %>
+      <p class="empty-message">No newly available firewood right now. Check back soon or contact us on Messenger.</p>
+    <% } %>
+  </div>
+</section>
+
+<section class="featured-products" id="featured-products">
+  <div class="section-header">
+    <h2>Featured Firewood</h2>
+    <p>Our most popular seasoned firewood options.</p>
+  </div>
+  <div class="product-grid">
+    <% if (featured && featured.length) { %>
+      <% for (const product of featured) { %>
+        <article class="product-card" data-id="<%= product.id %>">
+          <div class="product-media">
+            <% if (product.cover) { %>
+              <img src="<%= product.thumbUrl %>" alt="<%= product.name %>" loading="lazy" width="400" height="300">
+            <% } else { %>
+              <div class="media-placeholder">No photo</div>
+            <% } %>
+            <span class="status-badge status-<%= product.status %>"><%= statusInfo(product.status).short %></span>
+          </div>
+          <div class="product-info">
+            <p class="product-category"><%= product.category %></p>
+            <h3 class="product-name"><%= product.name %></h3>
+            <div class="product-meta">
+              <span class="product-price"><%= formatPrice(product.price_cents) %></span>
+              <span class="product-volume"><%= product.volume %></span>
+            </div>
+            <p class="product-description"><%= product.short_description %></p>
+            <div class="product-actions">
+              <a href="/firewood/<%= product.slug %>" class="btn btn-small btn-outline">View Details</a>
+              <a href="<%= SITE.messengerUrl %>" class="btn btn-small btn-messenger" target="_blank" rel="noopener">Order Now</a>
+            </div>
+          </div>
+        </article>
+      <% } %>
+    <% } %>
+  </div>
+</section>
+
+<section class="benefits">
+  <div class="section-header">
+    <h2>Why Choose Seasoned Firewood?</h2>
+    <p>Properly seasoned wood burns hotter, cleaner and easier.</p>
+  </div>
+  <div class="benefit-grid">
+    <% for (const benefit of benefits) { %>
+      <div class="benefit-card">
+        <div class="benefit-icon"><%= iconSvg(benefit.icon) %></div>
+        <h3><%= benefit.title %></h3>
+        <p><%= benefit.text %></p>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<section class="delivery-info">
+  <div class="section-header">
+    <h2>Firewood Delivery</h2>
+    <p>We deliver seasoned firewood to your area.</p>
+  </div>
+  <div class="delivery-inner">
+    <div class="delivery-text">
+      <p>Delivery availability, delivery fees and scheduling depend on your location and the size of your order. We do not deliver to every state — message us with your town or ZIP code and we’ll confirm whether we can deliver to you.</p>
+      <a href="<%= SITE.messengerUrl %>" class="btn btn-messenger" target="_blank" rel="noopener">Check Delivery Availability</a>
+    </div>
+    <div class="delivery-image">
+      <img src="/public/images/delivery-firewood.jpg" alt="Seasoned firewood ready for delivery" loading="lazy" width="500" height="400">
+    </div>
+  </div>
+</section>
+
+<section class="order-steps">
+  <div class="section-header">
+    <h2>How to Order</h2>
+    <p>Simple, direct, no complicated checkout.</p>
+  </div>
+  <ol class="steps-list">
+    <% for (const step of steps) { %>
+      <li class="step">
+        <span class="step-number"><%= step.number %></span>
+        <div class="step-content">
+          <h3><%= step.title %></h3>
+          <p><%= step.text %></p>
+        </div>
+      </li>
+    <% } %>
+  </ol>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="section-header">
+    <h2>Frequently Asked Questions</h2>
+    <p>Answers to common questions about seasoned firewood.</p>
+  </div>
+  <div class="faq-grid">
+    <% for (const faq of faqs) { %>
+      <details class="faq-item">
+        <summary><%= faq.q %></summary>
+        <p><%= faq.a %></p>
+      </details>
+    <% } %>
+  </div>
+  <p class="faq-note">Have another question? <a href="<%= SITE.messengerUrl %>" target="_blank" rel="noopener">Message us on Facebook</a>.</p>
+</section>
+
+<script>
+  function iconSvg(name) {
+    const icons = {
+      flame: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>',
+      smoke: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 14h9l-1 8 10-12h-9l1-8z"/><path d="M5 14h2M11 14h2M17 14h2"/></svg>',
+      match: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L3 14h9l-1 8 10-12h-9l1-8z"/><circle cx="12" cy="8" r="2"/></svg>',
+      stack: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4M12 11V7M12 11h8"/></svg>'
+    };
+    return icons[name] || '';
+  }
+</script>

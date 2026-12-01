@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="<%= description || SITE.description %>">
+  <link rel="canonical" href="<%= absoluteUrl(canonical || '/') %>">
+  <meta name="theme-color" content="#1b3a2a">
+  <link rel="preload" as="image" href="<%= preloadImage || '/public/images/hero-firewood.jpg' %>" <%= preloadImage ? '' : 'noscroll' %>>
+  <link rel="stylesheet" href="/public/css/style.css">
+  <% if (ogImage) { %><meta property="og:image" content="<%= ogImage %>"><% } %>
+  <% if (noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+  <% if (jsonLd) { %>
+    <% for (const item of jsonLd) { %>
+<script type="application/ld+json"><%- JSON.stringify(item) %></script>
+    <% } %>
+  <% } %>
+</head>
+<body class="page-<%= page %> <%= noindex ? 'noindex' : '' %>">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark">NF</span>
+        <span class="brand-name">Nicola’s Seasoned Firewood for Sale</span>
+      </a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">☰</button>
+      <nav class="site-nav" id="site-nav">
+        <ul>
+          <li><a href="/"<%= page === 'home' ? ' aria-current="page"' : '' %>>Home</a></li>
+          <li><a href="/firewood"<%= page === 'firewood' ? ' aria-current="page"' : '' %>>Firewood for Sale</a></li>
+          <li><a href="/delivery"<%= page === 'delivery' ? ' aria-current="page"' : '' %>>Delivery</a></li>
+          <li><a href="/about"<%= page === 'about' ? ' aria-current="page"' : '' %>>About Us</a></li>
+          <li><a href="/faq"<%= page === 'faq' ? ' aria-current="page"' : '' %>>FAQ</a></li>
+        </ul>
+        <div class="nav-messenger">
+          <a class="btn btn-outline" href="<%= SITE.messengerUrl %>" target="_blank" rel="noopener">Order on Messenger</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <%- body %>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">NF</span>
+        <span class="brand-name">Nicola’s Seasoned Firewood for Sale</span>
+        <p class="footer-tagline">Premium seasoned firewood for fireplaces, wood stoves and cozy outdoor fires.</p>
+      </div>
+      <div class="footer-links">
+        <a href="/firewood">Shop Firewood</a>
+        <a href="/delivery">Delivery</a>
+        <a href="/about">About Us</a>
+        <a href="/faq">FAQ</a>
+        <% if (admin) { %><a href="/admin">Admin Dashboard</a><% } else { %><a href="/admin/login">Admin Login</a><% } %>
+      </div>
+      <div class="footer-contact">
+        <p>Order directly on <a href="<%= SITE.messengerUrl %>" target="_blank" rel="noopener">Facebook Messenger</a></p>
+        <p>Visit our <a href="<%= SITE.facebookUrl %>" target="_blank" rel="noopener">Facebook business page</a></p>
+      </div>
+      <div class="footer-copy">
+        <p>&copy; <span id="year"></span> Nicola’s Seasoned Firewood for Sale. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/public/js/main.js"></script>
+</body>
+</html>

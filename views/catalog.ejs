@@ -1,0 +1,48 @@
+<section class="page-header">
+  <div class="page-header-inner">
+    <h1>Firewood for Sale</h1>
+    <p>Browse our available seasoned firewood — bundles, quarter cords, half cords and full cords. Order directly on Facebook Messenger.</p>
+  </div>
+</section>
+
+<section class="catalog">
+  <div class="catalog-controls">
+    <p class="catalog-count"><strong><%= availableCount %></strong> product(s) available</p>
+    <a href="<%= SITE.messengerUrl %>" class="btn btn-outline btn-small" target="_blank" rel="noopener">Order on Messenger</a>
+  </div>
+  <div class="product-grid" id="catalog-grid">
+    <% if (products && products.length) { %>
+      <% for (const product of products) { %>
+        <article class="product-card" data-id="<%= product.id %>" data-status="<%= product.status %>">
+          <div class="product-media">
+            <% if (product.cover) { %>
+              <img src="<%= product.thumbUrl %>" alt="<%= product.name %>" loading="lazy" width="400" height="300">
+            <% } else { %>
+              <div class="media-placeholder">No photo</div>
+            <% } %>
+            <span class="status-badge status-<%= product.status %>"><%= statusInfo(product.status).short %></span>
+          </div>
+          <div class="product-info">
+            <p class="product-category"><%= product.category %></p>
+            <h3 class="product-name"><%= product.name %></h3>
+            <div class="product-meta">
+              <span class="product-price"><%= formatPrice(product.price_cents) %></span>
+              <span class="product-volume"><%= product.volume %></span>
+            </div>
+            <p class="product-description"><%= product.short_description %></p>
+            <div class="product-actions">
+              <a href="/firewood/<%= product.slug %>" class="btn btn-small btn-outline">View Details</a>
+              <% if (product.status !== 'sold_out') { %>
+                <a href="<%= SITE.messengerUrl %>" class="btn btn-small btn-messenger" target="_blank" rel="noopener">Order Now</a>
+              <% } else { %>
+                <button class="btn btn-small btn-outline" disabled>Sold Out</button>
+              <% } %>
+            </div>
+          </div>
+        </article>
+      <% } %>
+    <% } else { %>
+      <p class="empty-message">No firewood products available right now. Contact us on Messenger for availability.</p>
+    <% } %>
+  </div>
+</section>

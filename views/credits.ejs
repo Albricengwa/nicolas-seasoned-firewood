@@ -1,0 +1,19 @@
+<section class="page-header">
+  <div class="page-header-inner">
+    <h1>Photo Credits</h1>
+    <p>Photography credits and licenses for images used on this website.</p>
+  </div>
+</section>
+
+<section class="credits">
+  <div class="credits-list">
+    <% for (const credit of credits) { %>
+      <div class="credit-item">
+        <h3><%= credit.title %></h3>
+        <p>By <strong><%= credit.author %></strong> — <%= credit.license %></p>
+        <% if (credit.licenseUrl) { %><a href="<%= credit.licenseUrl %>" target="_blank" rel="noopener">View license</a><% } %>
+        <p><small>Source: <a href="<%= credit.source %>" target="_blank" rel="noopener">Wikimedia Commons</a></small></p>
+      </div>
+    <% } %>
+  </div>
+</section>

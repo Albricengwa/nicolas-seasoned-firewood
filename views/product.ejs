@@ -1,0 +1,114 @@
+<section class="page-header">
+  <div class="page-header-inner">
+    <h1><%= product.name %></h1>
+    <p class="product-category"><%= product.category %></p>
+  </div>
+</section>
+
+<section class="product-detail">
+  <div class="product-gallery">
+    <% if (product.images && product.images.length) { %>
+      <div class="gallery-main">
+        <img id="main-image" src="<%= product.cover.fullUrl %>" alt="<%= product.name %>" width="700" height="525">
+      </div>
+      <div class="gallery-thumbs">
+        <% for (const image of product.images) { %>
+          <button class="thumb-button <%= image.isCover ? 'active' : '' %>" aria-label="<%= image.alt %>" type="button">
+            <img src="<%= image.thumbUrl %>" alt="<%= image.alt %>" width="100" height="75">
+          </button>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="gallery-main">
+        <img src="/public/images/hero-firewood.jpg" alt="<%= product.name %>" width="700" height="525">
+      </div>
+    <% } %>
+    <% if (product.status === 'sold_out') { %>
+      <span class="sold-out-badge">Sold Out</span>
+    <% } else if (product.status === 'limited') { %>
+      <span class="limited-badge">Limited Availability</span>
+    <% } else { %>
+      <span class="available-badge">Available Now</span>
+    <% } %>
+  </div>
+
+  <div class="product-details">
+    <div class="product-header">
+      <span class="product-category"><%= product.category %></span>
+      <h2><%= product.name %></h2>
+      <div class="product-meta">
+        <span class="product-price"><%= formatPrice(product.price_cents) %></span>
+        <% if (product.price_note) { %><span class="product-price-note"><%= product.price_note %></span><% } %>
+        <span class="product-volume"><%= product.volume %></span>
+      </div>
+      <span class="status-badge status-<%= product.status %>"><%= statusInfo(product.status).label %></span>
+    </div>
+
+    <p class="product-short-desc"><%= product.short_description %></p>
+
+    <div class="product-description">
+      <% const paras = paragraphs(product.description); %>
+      <% if (paras.length) { %>
+        <% for (const p of paras) { %><p><%- p %></p><% } %>
+      <% } else { %><p><%= product.description %></p><% } %>
+    </div>
+
+    <div class="product-actions">
+      <% if (product.status !== 'sold_out') { %>
+        <a href="<%= SITE.messengerUrl %>" class="btn btn-messenger" target="_blank" rel="noopener">Order Now</a>
+        <p class="messenger-note">Ordering takes place on Facebook Messenger. We’ll confirm quantity, price, delivery availability and scheduling with you there.</p>
+      <% } else { %>
+        <button class="btn btn-outline" disabled>Sold Out</button>
+        <p class="messenger-note">This firewood is currently sold out. Message us on Facebook Messenger to ask about restocking.</p>
+      <% } %>
+    </div>
+
+    <% if (related && related.length) { %>
+      <div class="related-products">
+        <h3>Related Firewood</h3>
+        <div class="product-grid compact">
+          <% for (const item of related) { %>
+            <article class="product-card compact-card" data-id="<%= item.id %>" data-status="<%= item.status %>">
+              <div class="product-media">
+                <% if (item.cover) { %>
+                  <img src="<%= item.thumbUrl %>" alt="<%= item.name %>" loading="lazy" width="300" height="225">
+                <% } else { %>
+                  <div class="media-placeholder">No photo</div>
+                <% } %>
+                <span class="status-badge status-<%= item.status %>"><%= statusInfo(item.status).short %></span>
+              </div>
+              <div class="product-info">
+                <p class="product-category"><%= item.category %></p>
+                <h4 class="product-name"><%= item.name %></h4>
+                <div class="product-meta">
+                  <span class="product-price"><%= formatPrice(item.price_cents) %></span>
+                  <span class="product-volume"><%= item.volume %></span>
+                </div>
+                <div class="product-actions">
+                  <a href="/firewood/<%= item.slug %>" class="btn btn-small btn-outline">View Details</a>
+                  <% if (item.status !== 'sold_out') { %>
+                    <a href="<%= SITE.messengerUrl %>" class="btn btn-small btn-messenger" target="_blank" rel="noopener">Order Now</a>
+                  <% } else { %>
+                    <button class="btn btn-small btn-outline" disabled>Sold Out</button>
+                  <% } %>
+                </div>
+              </div>
+            </article>
+          <% } %>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll('.thumb-button').forEach((button) => {
+    button.addEventListener('click', () => {
+      const img = button.querySelector('img');
+      const main = document.getElementById('main-image');
+      if (img && main) main.src = img.src.replace('/thumb.', '/full.');
+      document.querySelectorAll('.thumb-button').forEach((b) => b.classList.remove('active'));
+      button.classList.add('active');
+    });
+  });
+</script>

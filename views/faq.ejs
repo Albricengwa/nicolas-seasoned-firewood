@@ -1,0 +1,32 @@
+<section class="page-header">
+  <div class="page-header-inner">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about seasoned firewood, cords, delivery and ordering.</p>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="faq-grid">
+    <% for (const faq of faqs) { %>
+      <details class="faq-item">
+        <summary><%= faq.q %></summary>
+        <p><%= faq.a %></p>
+      </details>
+    <% } %>
+  </div>
+</section>
+
+<section class="faq-contact">
+  <div class="section-header">
+    <h2>Still have a question?</h2>
+  </div>
+  <div class="contact-inner">
+    <div class="contact-text">
+      <p>Ask us anything about seasoned firewood, delivery availability, pricing or how much firewood you need. The fastest way to reach us is Facebook Messenger.</p>
+      <a href="<%= SITE.messengerUrl %>" class="btn btn-messenger" target="_blank" rel="noopener">Message Us on Facebook</a>
+    </div>
+    <div class="contact-image">
+      <img src="/public/images/hero-firewood.jpg" alt="Stacked seasoned firewood" loading="lazy" width="450" height="350">
+    </div>
+  </div>
+</section>

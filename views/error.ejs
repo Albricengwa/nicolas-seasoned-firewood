@@ -1,0 +1,19 @@
+<section class="page-header">
+  <div class="page-header-inner">
+    <h1>Error</h1>
+    <p><%= message || 'Something went wrong.' %></p>
+  </div>
+</section>
+
+<section class="error-page">
+  <div class="error-inner">
+    <div class="error-content">
+      <h2>Oops</h2>
+      <p><%= message || 'We encountered an unexpected issue. Please try again later.' %></p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-primary">Go to Home</a>
+        <a href="<%= SITE.messengerUrl %>" class="btn btn-messenger" target="_blank" rel="noopener">Order on Messenger</a>
+      </div>
+    </div>
+  </div>
+</section>
