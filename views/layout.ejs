@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><%= title %></title>
-  <meta name="description" content="<%= description || SITE.description %>">
-  <link rel="canonical" href="<%= absoluteUrl(canonical || '/') %>">
+  <meta name="description" content="<%= (typeof description !== 'undefined' && description) || SITE.description %>">
+  <link rel="canonical" href="<%= absoluteUrl(typeof canonical !== 'undefined' && canonical ? canonical : '/') %>">
   <meta name="theme-color" content="#1b3a2a">
-  <link rel="preload" as="image" href="<%= preloadImage || '/public/images/hero-firewood.jpg' %>">
+  <link rel="preload" as="image" href="<%= (typeof preloadImage !== 'undefined' && preloadImage) || '/public/images/hero-firewood.jpg' %>">
   <link rel="stylesheet" href="/public/css/style.css?v=2">
-  <% if (ogImage) { %><meta property="og:image" content="<%= ogImage %>"><% } %>
-  <% if (noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
-  <% if (jsonLd) { %>
+  <% if (typeof ogImage !== 'undefined' && ogImage) { %><meta property="og:image" content="<%= ogImage %>"><% } %>
+  <% if (typeof noindex !== 'undefined' && noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
+  <% if (typeof jsonLd !== 'undefined' && jsonLd) { %>
     <% for (const item of jsonLd) { %>
 <script type="application/ld+json"><%- JSON.stringify(item) %></script>
     <% } %>
   <% } %>
 </head>
-<body class="page-<%= page %> <%= noindex ? 'noindex' : '' %>">
+<body class="page-<%= page %> <%= (typeof noindex !== 'undefined' && noindex) ? 'noindex' : '' %>">
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
   <header class="site-header">
@@ -58,7 +58,6 @@
         <a href="/delivery">Delivery</a>
         <a href="/about">About Us</a>
         <a href="/faq">FAQ</a>
-        <% if (admin) { %><a href="/admin">Admin Dashboard</a><% } else { %><a href="/admin/login">Admin Login</a><% } %>
       </div>
       <div class="footer-contact">
         <p>Order directly on <a href="<%= SITE.messengerUrl %>" target="_blank" rel="noopener">Facebook Messenger</a></p>

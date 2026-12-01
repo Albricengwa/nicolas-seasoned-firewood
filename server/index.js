@@ -4,6 +4,7 @@ const express = require('express');
 const helmet = require('helmet');
 const compression = require('compression');
 const path = require('node:path');
+const expressLayouts = require('express-ejs-layouts');
 
 const config = require('./config');
 const { cleanExpiredSessions } = require('./db');
@@ -20,6 +21,8 @@ app.set('trust proxy', config.trustProxy);
 // View engine.
 app.set('views', path.join(config.ROOT, 'views'));
 app.set('view engine', 'ejs');
+app.set('layout', 'layout');
+app.use(expressLayouts);
 
 // Expose helpers and site config to all templates.
 app.locals.formatPrice = formatPrice;
