@@ -7,8 +7,8 @@
   <meta name="description" content="<%= description || SITE.description %>">
   <link rel="canonical" href="<%= absoluteUrl(canonical || '/') %>">
   <meta name="theme-color" content="#1b3a2a">
-  <link rel="preload" as="image" href="<%= preloadImage || '/public/images/hero-firewood.jpg' %>" <%= preloadImage ? '' : 'noscroll' %>>
-  <link rel="stylesheet" href="/public/css/style.css">
+  <link rel="preload" as="image" href="<%= preloadImage || '/public/images/hero-firewood.jpg' %>">
+  <link rel="stylesheet" href="/public/css/style.css?v=2">
   <% if (ogImage) { %><meta property="og:image" content="<%= ogImage %>"><% } %>
   <% if (noindex) { %><meta name="robots" content="noindex, nofollow"><% } %>
   <% if (jsonLd) { %>
