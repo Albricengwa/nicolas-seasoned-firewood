@@ -6,7 +6,8 @@
   "main": "server/index.js",
   "scripts": {
     "start": "node server/index.js",
-    "dev": "node --watch server/index.js"
+    "dev": "node --watch server/index.js",
+    "vercel-build": "node -e \"require('./server/seed').runSeed().then(()=>console.log('Seed done')).catch(e=>{console.error(e);process.exit(1);})\""
   },
   "engines": {
     "node": ">=22.5.0"

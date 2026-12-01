@@ -101,8 +101,11 @@ app.use((err, req, res, next) => {
   });
 });
 
-const server = app.listen(config.port, () => {
-  console.log(`Nicola's Seasoned Firewood server running on http://localhost:${config.port}`);
-});
-
 module.exports = app;
+
+// Only listen when run directly, not when imported as a module (serverless).
+if (require.main === module) {
+  app.listen(config.port, () => {
+    console.log(`Nicola's Seasoned Firewood server running on http://localhost:${config.port}`);
+  });
+}
